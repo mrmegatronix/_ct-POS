@@ -396,7 +396,7 @@ const App = () => {
   const renderModeAndFunctions = (beverageOnly = false) => (
     <div
       className="grid gap-1 h-[clamp(28px,4.1vh,44px)] shrink-0"
-      style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}
+      style={{ gridTemplateColumns: beverageOnly ? 'repeat(13, minmax(0, 1fr))' : 'repeat(14, minmax(0, 1fr))' }}
     >
       {beverageOnly ? (
         <>
@@ -406,9 +406,10 @@ const App = () => {
         </>
       ) : (
         <>
-          <button onClick={() => switchMainMode('Lunch')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] ${mainMode === 'Lunch' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#334155] text-slate-200 hover:bg-slate-600', 'bg-[#e2e8f0] text-slate-900')}`}>Lunch</button>
-          <button onClick={() => switchMainMode('Dinner')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] ${mainMode === 'Dinner' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#1e3a8a] text-white hover:bg-blue-800', 'bg-[#c7d2fe] text-slate-900')}`}>Dinner</button>
-          <button onClick={() => switchMainMode('Beverage')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] ${mainMode === 'Beverage' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#1e3a8a] text-white hover:bg-blue-800', 'bg-[#c7d2fe] text-slate-900')}`}>Beverage</button>
+          <button onClick={() => switchMainMode('Dinner')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] whitespace-nowrap ${mainMode !== 'Beverage' ? pc('bg-[#ea580c] text-white ring-2 ring-amber-300', 'bg-[#fed7aa] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#9a3412] text-white hover:bg-orange-700', 'bg-[#ffedd5] text-slate-900 hover:bg-[#fed7aa]')}`}>Food</button>
+          <button onClick={() => switchMainMode('Lunch')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] whitespace-nowrap ${mainMode === 'Lunch' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#334155] text-slate-200 hover:bg-slate-600', 'bg-[#e2e8f0] text-slate-900')}`}>Lunch</button>
+          <button onClick={() => switchMainMode('Dinner')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] whitespace-nowrap ${mainMode === 'Dinner' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#1e3a8a] text-white hover:bg-blue-800', 'bg-[#c7d2fe] text-slate-900')}`}>Dinner</button>
+          <button onClick={() => switchMainMode('Beverage')} className={`${btnBase} text-[clamp(10px,0.8vw,14px)] whitespace-nowrap ${mainMode === 'Beverage' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#1e3a8a] text-white hover:bg-blue-800', 'bg-[#c7d2fe] text-slate-900')}`}>Beverage</button>
         </>
       )}
 
