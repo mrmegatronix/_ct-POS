@@ -263,7 +263,7 @@ const App = () => {
 
   const switchMainMode = (mode) => {
     setMainMode(mode);
-    if (mode === 'Beverage') setSubTab(layoutMode === 'nightclub' ? 'FAST BAR' : 'Sparkling & White Wine');
+    if (mode === 'Beverage') setSubTab((layoutMode === 'nightclub' || layoutMode === 'nightclub2') ? 'FAST BAR' : 'Sparkling & White Wine');
     else if (mode === 'Lunch') setSubTab('Lunch');
     else if (mode === 'Dinner') setSubTab('Starters');
   };
@@ -396,12 +396,13 @@ const App = () => {
   const renderModeAndFunctions = (beverageOnly = false) => (
     <div
       className="grid gap-1 h-[clamp(28px,4.1vh,44px)] shrink-0"
-      style={{ gridTemplateColumns: beverageOnly ? 'repeat(12, minmax(0, 1fr))' : 'repeat(13, minmax(0, 1fr))' }}
+      style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}
     >
       {beverageOnly ? (
         <>
-          <div className={`rounded border font-extrabold flex items-center justify-center text-center px-1 text-[clamp(9px,0.7vw,12px)] tracking-wider ${pc('bg-purple-900/90 border-purple-400 text-purple-100', 'bg-[#f5d0fe] border-pink-300 text-slate-900')}`}>NIGHTCLUB</div>
-          <button onClick={() => switchMainMode('Beverage')} className={`${btnBase} ${pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700')} text-[clamp(10px,0.8vw,13px)]`}>Beverage</button>
+          <button onClick={() => switchMainMode('Dinner')} className={`${btnBase} text-[clamp(10px,0.8vw,13px)] whitespace-nowrap ${mainMode !== 'Beverage' ? pc('bg-[#ea580c] text-white ring-2 ring-amber-300', 'bg-[#fed7aa] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#9a3412] text-white hover:bg-orange-700', 'bg-[#ffedd5] text-slate-900 hover:bg-[#fed7aa]')}`}>Food</button>
+          <button onClick={() => switchMainMode('Beverage')} className={`${btnBase} text-[clamp(10px,0.8vw,13px)] whitespace-nowrap ${mainMode === 'Beverage' ? pc('bg-[#1d4ed8] text-white ring-2 ring-sky-300', 'bg-[#bae6fd] text-slate-900 ring-2 ring-slate-700') : pc('bg-[#1e3a8a] text-white hover:bg-blue-800', 'bg-[#c7d2fe] text-slate-900 hover:bg-[#bae6fd]')}`}>Beverage</button>
+          <div className={`rounded border font-extrabold flex items-center justify-center text-center px-1 text-[clamp(9px,0.7vw,12px)] tracking-wider whitespace-nowrap ${pc('bg-purple-900/90 border-purple-400 text-purple-100', 'bg-[#f5d0fe] border-pink-300 text-slate-900')}`}>NIGHTCLUB</div>
         </>
       ) : (
         <>
@@ -1184,21 +1185,38 @@ const App = () => {
           <div className="flex-1 flex flex-col min-w-0 min-h-0 gap-1">
             {renderModeAndFunctions(true)}
             <div className="flex-1 flex min-h-0 gap-1">
-              {/* FAR LEFT: Beverage Categories */}
+              {/* FAR LEFT: Beverage or Food Categories */}
               <div className="w-[clamp(96px,8.5vw,135px)] flex flex-col gap-1 shrink-0 min-h-0">
-                <div className="bg-purple-900 text-purple-100 font-extrabold text-center py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0">Categories</div>
-                <div className="flex-1 grid grid-rows-8 gap-1 min-h-0">
-                  {BEVERAGE_CATEGORIES.map(t => (
-                    <button
-                      key={t}
-                      onClick={() => { setMainMode('Beverage'); setSubTab(t); }}
-                      className={`${btnBase} h-full ${subTab === t ? (t === 'FAST BAR' ? 'bg-amber-500 text-slate-950 ring-2 ring-white' : 'bg-[#2563eb] text-white ring-2 ring-sky-300') : (t === 'FAST BAR' ? 'bg-amber-700 text-white hover:bg-amber-600' : 'bg-[#1e3a8a] text-white hover:bg-blue-800')}`}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                  <button onClick={() => setModal({ type: 'openItem', itemType: 'Beverage' })} className={`${btnBase} bg-[#fb7185] text-slate-950 h-full`}>Open Drink</button>
+                <div className={`${mainMode === 'Beverage' ? 'bg-purple-900 text-purple-100' : 'bg-orange-700 text-orange-100'} font-extrabold text-center py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0 whitespace-nowrap`}>
+                  {mainMode === 'Beverage' ? 'Categories' : 'Food Menu'}
                 </div>
+                {mainMode === 'Beverage' ? (
+                  <div className="flex-1 grid grid-rows-8 gap-1 min-h-0">
+                    {BEVERAGE_CATEGORIES.map(t => (
+                      <button
+                        key={t}
+                        onClick={() => { setMainMode('Beverage'); setSubTab(t); }}
+                        className={`${btnBase} h-full ${subTab === t ? (t === 'FAST BAR' ? 'bg-amber-500 text-slate-950 ring-2 ring-white' : 'bg-[#2563eb] text-white ring-2 ring-sky-300') : (t === 'FAST BAR' ? 'bg-amber-700 text-white hover:bg-amber-600' : 'bg-[#1e3a8a] text-white hover:bg-blue-800')}`}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                    <button onClick={() => setModal({ type: 'openItem', itemType: 'Beverage' })} className={`${btnBase} bg-[#fb7185] text-slate-950 h-full`}>Open Drink</button>
+                  </div>
+                ) : (
+                  <div className="flex-1 grid gap-1 min-h-0" style={{ gridAutoRows: '1fr' }}>
+                    {['Starters', 'Salads', 'Pizza', 'Burgers', 'Mains', 'Steaks', 'Sides', 'Dessert', 'Kids', 'Lunch', 'SET MENU'].map(t => (
+                      <button
+                        key={t}
+                        onClick={() => { setMainMode(t === 'Lunch' ? 'Lunch' : 'Dinner'); setSubTab(t); }}
+                        className={`${btnBase} h-full ${subTab === t ? 'bg-[#ea580c] text-white ring-2 ring-amber-300' : 'bg-[#9a3412] text-white hover:bg-orange-700'}`}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                    <button onClick={() => setModal({ type: 'openItem', itemType: 'Food' })} className={`${btnBase} bg-[#fb7185] text-slate-950 h-full`}>Open Food</button>
+                  </div>
+                )}
               </div>
 
               {/* LEFT-CENTER: Active Beverage Category Page (FAST BAR default) */}
